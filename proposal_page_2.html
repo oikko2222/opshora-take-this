@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমি কি কিছু ভুল করেছি?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/"
+          }
+        }
+    </script>
+</head>
+<body>
+    <div id="container"></div>
+    <div class="content">
+        <h1>সত্যি? আমি কি কিছু ভুল করেছি?</h1>
+        <p>আমি জানি আমার ভেতরে অনেক ভুল ত্রুটি আছে, কিন্তু আমি তোমাকে ছাড়া আর কাউকে ভাবতেই পারি না।</p>
+        <div class="buttons">
+            <a href="love_quotes.html" class="btn yes-btn">হ্যাঁ</a>
+            <button class="btn no-btn">না</button>
+        </div>
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="SONG1.mp3" type="audio/mpeg">
+        আপনার ব্রাউজার অডিও সাপোর্ট করে না।
+    </audio>
+
+    <div class="watermark">
+        Designed by DEV / OIKKO
+    </div>
+
+    <script type="module" src="page2_script.js"></script>
+
+    <script>
+        // পেজ লোড হলে এই কোড চলবে
+        window.addEventListener('load', () => {
+            const musicStatus = sessionStorage.getItem('musicPlaying');
+            if (musicStatus === 'true') {
+                const music = document.getElementById('background-music');
+                music.play().catch(error => {
+                    console.error('Music play failed on second page:', error);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

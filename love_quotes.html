@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের নতুন শুরু</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/"
+          }
+        }
+    </script>
+    <style>
+        /* আপনার পূর্বের CSS কোড এখানে থাকবে */
+        body.love-details-page {
+            background-color: #ffedf2;
+            overflow: auto; /* Changed to auto to allow scrolling if content overflows */
+            display: block;
+            min-height: 100vh;
+            animation: none;
+            padding-bottom: 50px;
+            position: relative; /* Added for animation-container positioning */
+        }
+        #animation-container {
+            position: fixed; /* Changed to fixed to cover the entire viewport */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Ensures it's behind other content */
+            pointer-events: none; /* Allows clicks to pass through to elements beneath */
+        }
+        .combined-content {
+            position: relative; /* Ensures content is above the animation */
+            z-index: 1;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 50px auto;
+            text-align: center;
+            color: #4b0082;
+            animation: slideInUp 1s ease-in-out;
+        }
+        .combined-content h1, .combined-content h2 {
+            color: #ff69b4;
+            font-size: 2.5em;
+            margin-top: 0;
+            animation: none;
+        }
+        .combined-content p {
+            font-size: 1.4em;
+            color: #6a0dad;
+            margin: 20px 0;
+        }
+        .contact-info {
+            margin-top: 30px;
+            font-size: 1.2em;
+            padding: 20px;
+            border-top: 2px solid #ff69b4;
+            border-bottom: 2px solid #ff69b4;
+        }
+        .contact-info p {
+            margin: 10px 0;
+            color: #4b0082;
+        }
+        .message-box {
+            margin-top: 30px;
+        }
+        .message-box h3 {
+            color: #ff69b4;
+            font-size: 2em;
+        }
+        .message-box textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ff99cc;
+            background: rgba(255, 255, 255, 0.2);
+            color: #4b0082;
+            font-family: 'Tiro Bangla', Arial, sans-serif;
+            font-size: 1.1em;
+            resize: none;
+        }
+        .message-box button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .message-box button:hover {
+            background-color: #e6005c;
+            transform: scale(1.05);
+        }
+        .watermark {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 0.8em;
+            color: rgba(0, 0, 0, 0.4);
+            pointer-events: none;
+            z-index: 1000;
+        }
+        @media (max-width: 768px) {
+            .combined-content {
+                margin: 20px auto;
+                padding: 20px;
+            }
+            .combined-content h1, .combined-content h2 {
+                font-size: 2em;
+            }
+            .combined-content p {
+                font-size: 1.2em;
+            }
+        }
+        /* POPUP CSS */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .popup-content {
+            background: #ffedf2;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            max-width: 90%;
+            color: #4b0082;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .popup-content h2 {
+            font-size: 2em;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+        .popup-content button {
+            padding: 15px 30px;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .popup-content button:hover {
+            transform: scale(1.1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="love-details-page">
+
+    <div id="animation-container"></div> <div class="popup-overlay" id="music-popup">
+        <div class="popup-content">
+            <h2>একটি মিষ্টি সুর তোমার জন্য!</h2>
+            <button id="play-music-btn">গানটি শুরু করো</button>
+        </div>
+    </div>
+
+    <div class="combined-content">
+        <h1>ভালোবাসার কথা</h1>
+        <p>"আমি হাজার বার চেষ্টা করেও তোমাকে ভালোবাসা থেকে দূরে থাকতে পারবো না। কারণ তুমি আমার মনের গভীরে বাস করো।"</p>
+        <p>"তোমার হাসি, তোমার কথা, তোমার চোখের প্রতিটি চাহনি – আমার কাছে সব যেন এক কবিতা। তোমাকে ছাড়া জীবনটা অর্থহীন।"</p>
+        <p>"তুমি আমার একমাত্র ভালোবাসা, আমার প্রতিটি নিঃশ্বাসে তুমি মিশে আছো।"</p>
+        <p>💖 তোমাকে অনেক ভালোবাসি, অপ্সরা! 💖</p>
+        
+        <hr style="border: none; height: 1px; background-color: #ff69b4; margin: 40px 0;">
+
+        <h2>ধন্যবাদ, আমার অপ্সরা!</h2>
+        <p>আমি তোমার উত্তরের জন্য অপেক্ষায় থাকব।</p>
+        <div class="contact-info">
+            <p>তোমার OIKKO BABY💖</p>
+            <p>আমার মোবাইল নম্বর: +8801737757475</p>
+            <p>আমার WhatsApp: +8801576748500</p>
+        </div>
+
+        <div class="message-box">
+            <h3>তোমার মনের কথা বলো</h3>
+            <form action="https://formsubmit.co/oikkog96@gmail.com" method="POST">
+                <textarea name="message" required placeholder="এখানে তোমার অনুভূতি বা উত্তর লিখো..."></textarea>
+                <button type="submit">পাঠিয়ে দাও</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="watermark">
+        Designed by DEV / OIKKO
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="I Wanna Be Yours.mp3" type="audio/mpeg">
+        আপনার ব্রাউজার অডিও সাপোর্ট করে না।
+    </audio>
+
+    <script type="module" src="love_and_details_script.js"></script> <script>
+        const music = document.getElementById('background-music');
+        const playBtn = document.getElementById('play-music-btn');
+        const popup = document.getElementById('music-popup');
+
+        // পপআপ বাটনে ক্লিক করলে
+        playBtn.addEventListener('click', () => {
+            music.play().then(() => {
+                popup.style.display = 'none'; // পপআপ লুকিয়ে ফেলুন
+            }).catch(error => {
+                console.error('Music play failed:', error);
+                popup.style.display = 'none'; // ব্যর্থ হলেও পপআপ লুকিয়ে ফেলুন
+            });
+        });
+    </script>
+</body>
+</html>
